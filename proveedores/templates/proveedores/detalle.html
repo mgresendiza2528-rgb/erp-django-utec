@@ -4,16 +4,33 @@
 
 {% block content %}
 <div class="erp-page-title">
-    <h2>üè≠ {{ proveedor.nombre }}</h2>
+    <h2>?? {{ proveedor.nombre }}</h2>
+    <span class="ms-auto"></span>
+    {% if perms.proveedores.change_proveedor %}
+        <a href="{% url 'proveedores:editar' proveedor.pk %}" class="btn-erp-gold">Editar</a>
+    {% endif %}
+    {% if perms.proveedores.delete_proveedor %}
+        <a href="{% url 'proveedores:eliminar' proveedor.pk %}" class="btn-erp-danger">Eliminar</a>
+    {% endif %}
 </div>
 
 <div class="erp-card">
     <div class="erp-card-header">Datos del proveedor</div>
     <dl class="row" style="margin:0;">
         <dt class="col-sm-3">Contacto</dt>
-        <dd class="col-sm-9">{{ proveedor.contacto|default:"‚Äî" }}</dd>
+        <dd class="col-sm-9">{{ proveedor.contacto|default:"ó" }}</dd>
         <dt class="col-sm-3">Correo</dt>
         <dd class="col-sm-9">{{ proveedor.correo }}</dd>
+        <dt class="col-sm-3">TelÈfono</dt>
+        <dd class="col-sm-9">{{ proveedor.telefono|default:"ó" }}</dd>
+        <dt class="col-sm-3">Estado</dt>
+        <dd class="col-sm-9">
+            {% if proveedor.activo %}
+                <span class="badge-erp-active">Activo</span>
+            {% else %}
+                <span class="badge-erp-inactive">Inactivo</span>
+            {% endif %}
+        </dd>
     </dl>
 </div>
 
@@ -21,11 +38,16 @@
     <div class="erp-card-header">Productos suministrados</div>
     {% if productos %}
     <table class="erp-table">
-        <thead><tr><th>Nombre</th><th>Categor√≠a</th><th>Precio</th><th>Stock</th></tr></thead>
+        <thead>
+            <tr><th>Nombre</th><th>CategorÌa</th><th>Precio</th><th>Stock</th></tr>
+        </thead>
         <tbody>
             {% for prod in productos %}
             <tr>
-                <td><a href="{% url 'productos:detalle' prod.pk %}" style="color:var(--clr-royal);">{{ prod.nombre }}</a></td>
+                <td>
+                    <a href="{% url 'productos:detalle' prod.pk %}"
+                       style="color:var(--clr-royal);">{{ prod.nombre }}</a>
+                </td>
                 <td>{{ prod.categoria }}</td>
                 <td style="color:var(--clr-gold);">${{ prod.precio }}</td>
                 <td>{{ prod.stock }}</td>
@@ -38,5 +60,5 @@
     {% endif %}
 </div>
 
-<a href="{% url 'proveedores:lista' %}" class="btn-erp-primary">‚Üê Volver</a>
+<a href="{% url 'proveedores:lista' %}" class="btn-erp-primary">? Volver</a>
 {% endblock %}

@@ -4,23 +4,32 @@
 
 {% block content %}
 <div class="erp-page-title">
-    <h2>üì¶ {{ producto.nombre }}</h2>
+    <h2>?? {{ producto.nombre }}</h2>
+    <span class="ms-auto"></span>
+    {% if perms.productos.change_producto %}
+        <a href="{% url 'productos:editar' producto.pk %}" class="btn-erp-gold">Editar</a>
+    {% endif %}
+    {% if perms.productos.delete_producto %}
+        <a href="{% url 'productos:eliminar' producto.pk %}" class="btn-erp-danger">Eliminar</a>
+    {% endif %}
 </div>
 
+<!-- Imagen del producto ó W11 -->
 {% if producto.imagen %}
 <div class="erp-card" style="max-width:480px;margin-bottom:1rem;">
     <div class="erp-card-header">Imagen del producto</div>
     <div style="text-align:center;padding:.5rem;">
-        <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}"
+        <img src="{{ producto.imagen.url }}"
+             alt="{{ producto.nombre }}"
              style="max-width:100%;max-height:320px;border-radius:8px;object-fit:contain;">
     </div>
 </div>
 {% endif %}
 
 <div class="erp-card">
-    <div class="erp-card-header">Informaci√≥n del producto</div>
+    <div class="erp-card-header">InformaciÛn del producto</div>
     <dl class="row" style="margin:0;">
-        <dt class="col-sm-3">Categor√≠a</dt>
+        <dt class="col-sm-3">CategorÌa</dt>
         <dd class="col-sm-9">{{ producto.categoria }}</dd>
 
         <dt class="col-sm-3">Proveedor</dt>
@@ -32,7 +41,7 @@
         <dt class="col-sm-3">Stock</dt>
         <dd class="col-sm-9">
             {% if producto.stock < 5 %}
-                <span class="badge-erp-inactive">{{ producto.stock }} unidades (bajo)</span>
+                <span class="badge-erp-inactive">{{ producto.stock }} unidades (stock bajo)</span>
             {% else %}
                 <span class="badge-erp-active">{{ producto.stock }} unidades</span>
             {% endif %}
@@ -52,5 +61,5 @@
     </dl>
 </div>
 
-<a href="{% url 'productos:lista' %}" class="btn-erp-primary">‚Üê Volver a la lista</a>
+<a href="{% url 'productos:lista' %}" class="btn-erp-primary">? Volver a la lista</a>
 {% endblock %}

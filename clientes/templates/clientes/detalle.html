@@ -4,7 +4,14 @@
 
 {% block content %}
 <div class="erp-page-title">
-    <h2>ğŸ‘¤ {{ cliente.nombre }}</h2>
+    <h2>?? {{ cliente.nombre }}</h2>
+    <span class="ms-auto"></span>
+    {% if perms.clientes.change_cliente %}
+        <a href="{% url 'clientes:editar' cliente.pk %}" class="btn-erp-gold">Editar</a>
+    {% endif %}
+    {% if perms.clientes.delete_cliente %}
+        <a href="{% url 'clientes:eliminar' cliente.pk %}" class="btn-erp-danger">Eliminar</a>
+    {% endif %}
 </div>
 
 <div class="erp-card">
@@ -12,20 +19,35 @@
     <dl class="row" style="margin:0;">
         <dt class="col-sm-3">Correo</dt>
         <dd class="col-sm-9">{{ cliente.correo }}</dd>
-        <dt class="col-sm-3">TelÃ©fono</dt>
-        <dd class="col-sm-9">{{ cliente.telefono|default:"â€”" }}</dd>
+        <dt class="col-sm-3">Teléfono</dt>
+        <dd class="col-sm-9">{{ cliente.telefono|default:"—" }}</dd>
+        <dt class="col-sm-3">Estado</dt>
+        <dd class="col-sm-9">
+            {% if cliente.activo %}
+                <span class="badge-erp-active">Activo</span>
+            {% else %}
+                <span class="badge-erp-inactive">Inactivo</span>
+            {% endif %}
+        </dd>
+        <dt class="col-sm-3">Registrado</dt>
+        <dd class="col-sm-9">{{ cliente.creado|date:"d/m/Y H:i" }}</dd>
     </dl>
 </div>
 
 <div class="erp-card">
-    <div class="erp-card-header">Ãšltimas 10 ventas</div>
+    <div class="erp-card-header">Últimas 10 ventas</div>
     {% if ventas %}
     <table class="erp-table">
-        <thead><tr><th>#</th><th>Fecha</th><th>Total</th></tr></thead>
+        <thead>
+            <tr><th>#</th><th>Fecha</th><th>Total</th></tr>
+        </thead>
         <tbody>
             {% for v in ventas %}
             <tr>
-                <td><a href="{% url 'ventas:detalle' v.pk %}" style="color:var(--clr-royal);">#{{ v.pk }}</a></td>
+                <td>
+                    <a href="{% url 'ventas:detalle' v.pk %}"
+                       style="color:var(--clr-royal);">#{{ v.pk }}</a>
+                </td>
                 <td>{{ v.fecha|date:"d/m/Y H:i" }}</td>
                 <td style="color:var(--clr-gold);font-weight:600;">${{ v.total }}</td>
             </tr>
@@ -33,9 +55,9 @@
         </tbody>
     </table>
     {% else %}
-    <p style="color:var(--clr-muted);">Este cliente aÃºn no tiene ventas.</p>
+    <p style="color:var(--clr-muted);">Este cliente aún no tiene ventas.</p>
     {% endif %}
 </div>
 
-<a href="{% url 'clientes:lista' %}" class="btn-erp-primary">â† Volver</a>
+<a href="{% url 'clientes:lista' %}" class="btn-erp-primary">? Volver</a>
 {% endblock %}
