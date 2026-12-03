@@ -275,7 +275,7 @@ except ValueError:
 CELERY_BEAT_SCHEDULE = {
     'verificar-stock-bajo-cada-hora': {
         'task': 'ventas.verificar_stock_bajo',
-        'schedule': timedelta(minutes=2),
+        'schedule': timedelta(hours=1),
         'args': (5,),
         'options': {'queue': 'erp_django'},
     },
