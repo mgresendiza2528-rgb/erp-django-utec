@@ -118,11 +118,11 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # ── JAZZMIN: personalización del admin ────────────────────────────────────
 JAZZMIN_SETTINGS = {
-    'site_title': 'ERP de Mayy',
-    'site_header': 'ERP de Mayy',
-    'site_brand': '👑 ERP de Mayy',
-    'welcome_sign': 'Bienvenida al ERP de Mayy',
-    'copyright': 'ERP de Mayy',
+    'site_title': 'Mayy Boutique',
+    'site_header': 'Mayy Boutique',
+    'site_brand': 'Mayy Boutique',
+    'welcome_sign': 'Bienvenida a Mayy Boutique',
+    'copyright': 'Mayy Boutique',
     'site_icon': None,
     'site_logo': None,
     'search_model': ['clientes.Cliente', 'productos.Producto'],
