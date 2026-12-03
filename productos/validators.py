@@ -7,10 +7,17 @@ FORMATOS_MIME_PERMITIDOS = {'image/jpeg', 'image/png', 'image/webp'}
 
 
 def validar_imagen_producto(archivo) -> None:
-    if archivo.size > MAX_IMAGE_SIZE:
+    # Si el archivo ya no existe en el disco (Render borra /media/ al desplegar),
+    # no hay nada que validar: se omite en lugar de dar error 500.
+    try:
+        tamano = archivo.size
+    except (FileNotFoundError, OSError):
+        return
+
+    if tamano > MAX_IMAGE_SIZE:
         raise ValidationError(
             f'La imagen supera el tamaño máximo permitido de 5 MB. '
-            f'Tamaño recibido: {archivo.size / (1024 * 1024):.1f} MB.'
+            f'Tamaño recibido: {tamano / (1024 * 1024):.1f} MB.'
         )
 
     archivo.seek(0)
