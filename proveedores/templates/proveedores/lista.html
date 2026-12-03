@@ -4,10 +4,10 @@
 
 {% block content %}
 <div class="erp-page-title">
-    <h2>?? Proveedores</h2>
-    <span class="ms-auto"></span>
-    {% if perms.proveedores.add_proveedor %}
-        <a href="{% url 'proveedores:crear' %}" class="btn-erp-gold">+ Nuevo proveedor</a>
+    <h2>üè≠ Proveedores</h2>
+    {% if user.is_authenticated %}
+        <a href="{% url 'proveedores:crear' %}"
+           class="btn-erp-gold ms-auto">+ Nuevo</a>
     {% endif %}
 </div>
 
@@ -17,7 +17,7 @@
         <tr>
             <th>#</th><th>Nombre</th><th>Contacto</th>
             <th>Correo</th><th>Estado</th>
-            {% if perms.proveedores.change_proveedor or perms.proveedores.delete_proveedor %}<th>Acciones</th>{% endif %}
+            {% if user.is_authenticated %}<th>Acciones</th>{% endif %}
         </tr>
     </thead>
     <tbody>
@@ -30,7 +30,7 @@
                     {{ p.nombre }}
                 </a>
             </td>
-            <td>{{ p.contacto|default:"ó" }}</td>
+            <td>{{ p.contacto|default:"‚Äî" }}</td>
             <td>{{ p.correo }}</td>
             <td>
                 {% if p.activo %}
@@ -39,16 +39,10 @@
                     <span class="badge-erp-inactive">Inactivo</span>
                 {% endif %}
             </td>
-            {% if perms.proveedores.change_proveedor or perms.proveedores.delete_proveedor %}
+            {% if user.is_authenticated %}
             <td>
-                {% if perms.proveedores.change_proveedor %}
-                    <a href="{% url 'proveedores:editar' p.pk %}"
-                       class="btn-erp-primary btn-erp-sm">Editar</a>
-                {% endif %}
-                {% if perms.proveedores.delete_proveedor %}
-                    <a href="{% url 'proveedores:eliminar' p.pk %}"
-                       class="btn-erp-danger btn-erp-sm">Eliminar</a>
-                {% endif %}
+                <a href="{% url 'proveedores:editar' p.pk %}"
+                   class="btn-erp-primary btn-erp-sm">Editar</a>
             </td>
             {% endif %}
         </tr>
@@ -56,6 +50,6 @@
     </tbody>
 </table>
 {% else %}
-<div class="erp-alert-info">No hay proveedores registrados a˙n.</div>
+<div class="erp-alert-info">No hay proveedores registrados a√∫n.</div>
 {% endif %}
 {% endblock %}
