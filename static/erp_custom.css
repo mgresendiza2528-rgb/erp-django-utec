@@ -1,43 +1,104 @@
 /* static/erp_custom.css
-   Utilidades adicionales de Fable 5 AzulERP.
-   Las variables CSS principales están definidas en base.html.
+   Tema ERP: beige, rojo vino y plata.
+   Reemplaza la paleta azul y dorado anterior.
+   Se redefinen los nombres de variable que ya usa base.html
+   (--clr-navy, --clr-gold) para que todo cambie sin tocar las plantillas.
 */
 
+:root {
+    /* Paleta nueva */
+    --clr-beige:        #F3E9E4;
+    --clr-beige-claro:  #FBF6F3;
+    --clr-wine:         #4A0E1E;
+    --clr-wine-medio:   #7A1F35;
+    --clr-silver:       #B8B8BE;
+    --clr-silver-claro: #D6D6DB;
+    --clr-silver-osc:   #A9AAB0;
+
+    /* Los nombres viejos ahora apuntan a la paleta nueva */
+    --clr-navy: #4A0E1E !important;
+    --clr-gold: #B8B8BE !important;
+}
+
+body {
+    background: var(--clr-beige) !important;
+    color: var(--clr-wine) !important;
+}
+
+/* Titulos legibles sobre beige */
+h1, h2, h3, h4, h5, h6 { color: var(--clr-wine) !important; }
+a { color: var(--clr-wine-medio); }
+a:hover { color: var(--clr-wine); }
+
+/* Barra superior y pie */
+.navbar, header, footer {
+    background: var(--clr-wine) !important;
+    border-color: var(--clr-silver) !important;
+}
+.navbar a, header a, footer, footer a {
+    color: var(--clr-beige) !important;
+}
+.navbar a:hover, header a:hover { color: var(--clr-silver-claro) !important; }
+
+/* Tarjetas y filtros */
+.card, .erp-module-card, .filtros {
+    background: var(--clr-beige-claro);
+    border: 1px solid var(--clr-silver-claro);
+    border-left: 4px solid var(--clr-silver);
+    color: var(--clr-wine);
+}
 .erp-module-card {
     transition: transform .2s, box-shadow .2s;
     cursor: pointer;
 }
 .erp-module-card:hover {
     transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 6px 16px rgba(74, 14, 30, .18);
 }
 
-.text-gold   { color: var(--clr-gold)  !important; }
-.text-navy   { color: var(--clr-navy)  !important; }
-.bg-navy     { background: var(--clr-navy) !important; }
-.border-gold { border-color: var(--clr-gold) !important; }
+/* Precios en vino (la plata sobre beige no se lee) */
+.precio, .price { color: var(--clr-wine-medio) !important; }
+
+/* Botones plateados con texto vino */
+.btn, button, input[type="submit"] {
+    background: linear-gradient(180deg, var(--clr-silver-claro), var(--clr-silver-osc)) !important;
+    color: var(--clr-wine) !important;
+    border: 1px solid var(--clr-silver) !important;
+    font-weight: 600;
+}
+.btn:hover, button:hover, input[type="submit"]:hover {
+    background: linear-gradient(180deg, #E4E4E8, var(--clr-silver)) !important;
+}
+
+/* Utilidades (se mantienen los nombres viejos para no romper plantillas) */
+.text-gold, .text-silver { color: var(--clr-silver)  !important; }
+.text-navy, .text-wine   { color: var(--clr-wine)    !important; }
+.bg-navy,   .bg-wine     { background: var(--clr-wine) !important; }
+.border-gold, .border-silver { border-color: var(--clr-silver) !important; }
 
 .font-mono {
     font-family: 'JetBrains Mono', Consolas, monospace !important;
     font-size: .9em;
-}/* ── JAZZMIN: colores Fable 5 AzulERP ─────────────────── */
+}
 
-.main-sidebar, .sidebar { background-color: #0A2342 !important; }
+/* ── JAZZMIN (panel de admin): vino y plata ───────────── */
 
-.main-header.navbar { background-color: #0A2342 !important; }
+.main-sidebar, .sidebar { background-color: #4A0E1E !important; }
+.main-header.navbar     { background-color: #4A0E1E !important; }
 
-.brand-link { border-bottom: 1px solid #B8860B !important; }
-.brand-text { color: #D4AF37 !important; font-weight: 700 !important; }
+.brand-link { border-bottom: 1px solid #B8B8BE !important; }
+.brand-text { color: #D6D6DB !important; font-weight: 700 !important; }
 
-.nav-sidebar .nav-link { color: rgba(255,255,255,.82) !important; }
+.nav-sidebar .nav-link { color: rgba(243, 233, 228, .85) !important; }
 .nav-sidebar .nav-link:hover,
 .nav-sidebar .nav-link.active {
-    background-color: #1B4F8A !important;
+    background-color: #7A1F35 !important;
     color: #FFFFFF !important;
 }
 
 .accent-navy .nav-sidebar .nav-link.active {
-    background-color: #B8860B !important;
+    background-color: #A9AAB0 !important;
+    color: #4A0E1E !important;
 }
 
-.main-footer { border-top: 2px solid #B8860B; }
+.main-footer { border-top: 2px solid #B8B8BE; }
