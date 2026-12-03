@@ -171,9 +171,7 @@ JAZZMIN_UI_TWEAKS = {
     'brand_small_text': False,
     'brand_colour': 'navbar-dark',
     'accent': 'accent-navy',
-    # CAMBIO: antes 'navbar-dark' (texto blanco sobre barra blanca = enlaces invisibles).
-    # Ahora la barra tiene fondo azul marino y texto claro.
-    'navbar': 'navbar-navy navbar-dark',
+    'navbar': 'navbar-dark',
     'no_navbar_border': False,
     'navbar_fixed': True,
     'layout_boxed': False,
@@ -187,7 +185,6 @@ JAZZMIN_UI_TWEAKS = {
     'sidebar_nav_legacy_style': False,
     'sidebar_nav_flat_style': False,
     'theme': 'default',
-    'dark_mode_theme': None,
     'button_classes': {
         'primary': 'btn-primary',
         'secondary': 'btn-secondary',
